@@ -1,0 +1,299 @@
+openapi: 3.0.3
+info:
+  title: Generated API Specification
+  description: API specification generated from observed traffic
+  version: 1.0.0
+servers:
+  - url: http://139.59.54.199
+paths:
+  /:
+    get:
+      tags:
+        - default
+      summary: GET /
+      operationId: get_root
+      description: API usage information
+      responses:
+        '200':
+          description: Successful response
+          content:
+            text/html; charset=UTF-8:
+              schema:
+                type: string
+        '206':
+          description: Response with status code 206
+        '304':
+          description: Not modified
+
+  /MaterialIcons-Regular.woff2:
+    get:
+      tags:
+        - MaterialIcons-Regular.woff2
+      summary: GET /MaterialIcons-Regular.woff2
+      operationId: get_MaterialIcons-Regular.woff2
+      description: API usage information
+      responses:
+        '304':
+          description: Not modified
+
+  /actuator/health:
+    get:
+      tags:
+        - actuator
+      summary: GET /actuator/health
+      operationId: get_actuator_health
+      description: API usage information
+      responses:
+        '200':
+          description: Successful response
+          content:
+            text/html; charset=UTF-8:
+              schema:
+                type: string
+
+  /api-docs:
+    get:
+      tags:
+        - api-docs
+      summary: GET /api-docs
+      operationId: get_api-docs
+      description: API usage information
+      responses:
+        '301':
+          description: Moved permanently
+          content:
+            text/html; charset=UTF-8:
+              schema:
+                type: string
+
+  /api-docs/:
+    get:
+      tags:
+        - api-docs
+      summary: GET /api-docs/
+      operationId: get_api-docs_slash
+      description: API usage information
+      responses:
+        '200':
+          description: Successful response
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+        '304':
+          description: Not modified
+
+  /api-docs/swagger-ui.css:
+    get:
+      tags:
+        - api-docs
+      summary: GET /api-docs/swagger-ui.css
+      operationId: get_api-docs_swagger-ui.css
+      description: API usage information
+      responses:
+        '200':
+          description: Successful response
+        '304':
+          description: Not modified
+
+  /api-docs/swagger.json:
+    get:
+      tags:
+        - api-docs
+      summary: GET /api-docs/swagger.json
+      operationId: get_api-docs_swagger.json
+      description: API usage information
+      responses:
+        '200':
+          description: Successful response
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+
+  /api-docs/{param1}:
+    get:
+      tags:
+        - api-docs
+      summary: GET /api-docs/{param1}
+      operationId: get_api-docs_param1
+      description: API usage information
+      parameters:
+        - name: param1
+          in: path
+          required: true
+          description: The api-doc identifier
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successful response
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+
+  /api/Challenges/:
+    get:
+      tags:
+        - Challenges
+      summary: GET /api/Challenges/
+      operationId: get_api_Challenges
+      description: API usage information
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json; charset=utf-8:
+              schema:
+                $ref: '#/components/schemas/Challenge'
+        '304':
+          description: Not modified
+
+  /api/Quantitys/:
+    get:
+      tags:
+        - Quantitys
+      summary: GET /api/Quantitys/
+      operationId: get_api_Quantitys
+      description: API usage information
+      responses:
+        '200':
+          description: Successful response
+        '304':
+          description: Not modified
+
+  /rest/admin/application-version:
+    get:
+      tags:
+        - rest
+      summary: GET /rest/admin/application-version
+      operationId: get_rest_admin_application-version
+      description: API usage information
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json; charset=utf-8:
+              schema:
+                $ref: '#/components/schemas/Rest'
+        '304':
+          description: Not modified
+
+  /socket.io/:
+    get:
+      tags:
+        - socket.io
+      summary: GET /socket.io/
+      operationId: get_socket.io
+      description: API usage information
+      responses:
+        '101':
+          description: Response with status code 101
+        '200':
+          description: Successful response
+          content:
+            text/plain; charset=UTF-8:
+              schema:
+                type: string
+    post:
+      tags:
+        - socket.io
+      summary: POST /socket.io/
+      operationId: post_socket.io
+      description: API usage information
+      requestBody:
+        required: true
+        content:
+          text/plain;charset=UTF-8:
+            schema:
+              type: string
+            example: "40"
+      responses:
+        '200':
+          description: Successful response
+          content:
+            text/html:
+              schema:
+                type: string
+
+components:
+  schemas:
+    Challenge:
+      type: object
+      properties:
+        status:
+          type: string
+          example: success
+        data:
+          type: array
+          items:
+            type: object
+            required:
+              - category
+              - codingChallengeStatus
+              - createdAt
+              - description
+              - difficulty
+              - disabledEnv
+              - hasCodingChallenge
+              - id
+              - key
+              - mitigationUrl
+              - name
+              - solved
+              - tags
+              - tutorialOrder
+              - updatedAt
+            properties:
+              id:
+                type: integer
+                example: 74
+              key:
+                type: string
+                example: scoreBoardChallenge
+              name:
+                type: string
+                example: Score Board
+              category:
+                type: string
+                example: Miscellaneous
+              description:
+                type: string
+                example: Find the carefully hidden 'Score Board' page.
+              difficulty:
+                type: integer
+                example: 1
+              codingChallengeStatus:
+                type: integer
+                example: 0
+              hasCodingChallenge:
+                type: boolean
+                example: true
+              solved:
+                type: boolean
+                example: false
+              tags:
+                type: string
+                example: Tutorial,Code Analysis,With Coding Challenge
+              tutorialOrder:
+                type: integer
+                example: 1
+              createdAt:
+                type: string
+                format: date-time
+                example: "2026-01-27T11:31:51.510Z"
+              updatedAt:
+                type: string
+                format: date-time
+                example: "2026-01-27T11:31:51.510Z"
+              disabledEnv:
+                nullable: true
+              mitigationUrl:
+                nullable: true
+    Rest:
+      type: object
+      properties:
+        version:
+          type: string
+          example: "19.1.1"
